@@ -1,5 +1,5 @@
-namespace AfferentProgressBars
+import AfferentProgressBars.Canopy.Widget.Display.ProgressBar
 
--- Your code here
+namespace AfferentProgressBars
 
 end AfferentProgressBars

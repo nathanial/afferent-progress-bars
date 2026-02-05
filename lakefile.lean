@@ -1,10 +1,29 @@
 import Lake
 open Lake DSL
 
-package afferent-progress-bars where
+package «afferent-progress-bars» where
   version := v!"0.1.0"
 
-require crucible from git "https://github.com/nathanial/crucible" @ "v0.0.9"
+require crucible from "../../testing/crucible"
+require afferent from "../afferent"
+
+-- Common link arguments for executables (macOS frameworks + curl)
+def commonLinkArgs : Array String := #[
+  "-framework", "Metal",
+  "-framework", "Cocoa",
+  "-framework", "QuartzCore",
+  "-framework", "Foundation",
+  "-framework", "Security",
+  "-framework", "SystemConfiguration",
+  "-lobjc",
+  "-L/opt/homebrew/lib",
+  "-L/usr/local/lib",
+  "-lfreetype",
+  "-lassimp",
+  "-lz",
+  "-lc++",
+  "-lcurl"
+]
 
 @[default_target]
 lean_lib AfferentProgressBars where
@@ -14,5 +33,6 @@ lean_lib Tests where
   roots := #[`Tests]
 
 @[test_driver]
-lean_exe afferent-progress-bars_tests where
+lean_exe «afferent-progress-bars_tests» where
   root := `Tests.Main
+  moreLinkArgs := commonLinkArgs
